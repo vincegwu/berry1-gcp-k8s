@@ -4,7 +4,7 @@ terraform {
     organization = "Berry-Excel" 
 
     workspaces { 
-      name = "gcp-terraform-gke" 
+      name = "berry-gcp-k8s" 
     } 
   } 
 }
