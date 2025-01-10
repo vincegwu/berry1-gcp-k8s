@@ -9,10 +9,6 @@ resource "google_compute_network" "main" {
 }
 
 
-
-
-
-
 # Create Subnet
 # ==============
 resource "google_compute_subnetwork" "private" {
