@@ -50,9 +50,8 @@ jobs:
     - name: Terraform Apply
       run: terraform apply -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
 
-    #- name: Terraform Destroy
-      #run: terraform destroy -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
-  
+    - name: Terraform Destroy
+      run: terraform destroy -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
 
 
     - name: Install gke-gcloud-auth-plugin
@@ -64,14 +63,25 @@ jobs:
         sudo apt-get update && sudo apt-get install google-cloud-cli -y
         sudo apt-get install google-cloud-cli-gke-gcloud-auth-plugin -y
 
-        
 
     - name: Configure kubectl for GKE
       run: |
          gcloud container clusters get-credentials dev-cluster --zone us-central1-a --project ${{ secrets.GCP_PROJECT_ID }}
 
+    - name: Create Datadog Namespace (if it doesn't exist)
+      run: kubectl create namespace datadog || true # The || true prevents the workflow from failing if the namespace already exists  
+      
+    - name: Deploy Datadog Secret
+      run: |
+          kubectl apply -f datadog-secret.yaml  # Replace with your Datadog secret file path
 
-    # - name: Deploy CertManager 
+    - name: Deploy Datadog Service Account
+      run: kubectl apply -f datadog-serviceaccount.yaml  # Replace with your Datadog service account file path
+
+    - name: Deploy Datadog Agent DaemonSet
+      run: kubectl apply -f datadog-agent.yaml  # Replace with your Datadog agent DaemonSet file path
+
+        # - name: Deploy CertManager 
     #  run: |
     #   kubectl create namespace cert-manager
     #   kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.16.2/cert-manager.yaml
