@@ -25,7 +25,7 @@ spec:
                   name: datadog-secret
                   key: api-key
             - name: DD_SITE
-              value: "datadoghq.com"
+              value: "us5.datadoghq.com"
             - name: KUBERNETES
               value: "true"
           resources:
