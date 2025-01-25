@@ -30,6 +30,8 @@ spec:
               value: "true"
             - name: DD_ORCHESTRATOR_EXPLORER_ENABLED
               value: "true"
+            - name: DD_KUBE_STATE_METRICS_ENABLED
+              value: "true"
             - name: DD_CLUSTER_AGENT_ENABLED
               value: "true"
             - name: DD_CLUSTER_AGENT_AUTH_TOKEN
