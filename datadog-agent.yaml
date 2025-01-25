@@ -28,6 +28,17 @@ spec:
               value: "us5.datadoghq.com"
             - name: KUBERNETES
               value: "true"
+            - name: DD_ORCHESTRATOR_EXPLORER_ENABLED
+              value: "true"
+            - name: DD_CLUSTER_AGENT_ENABLED
+              value: "true"
+            - name: DD_CLUSTER_AGENT_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: datadog-secret
+                  key: cluster-agent-auth-token
+            - name: DD_CLUSTER_AGENT_URL
+              value: "https://datadog-cluster-agent.datadog:5005"
           resources:
             limits:
               memory: "512Mi"

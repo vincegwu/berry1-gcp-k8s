@@ -80,7 +80,10 @@ jobs:
 
     - name: Deploy Datadog Agent DaemonSet
       run: kubectl apply -f datadog-agent.yaml  # Replace with your Datadog agent DaemonSet file path
-
+    
+    - name: Deploy Datadog Cluster Agent
+      run: kubectl apply -f datadog-cluster-agent.yaml  
+      
         # - name: Deploy CertManager 
     #  run: |
     #   kubectl create namespace cert-manager
