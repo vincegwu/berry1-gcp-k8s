@@ -18,7 +18,7 @@ spec:
       serviceAccountName: datadog-agent
       containers:
         - name: datadog-cluster-agent
-          image: "gcr.io/datadoghq/cluster-agent:1.18.1"
+          image: "gcr.io/datadoghq/cluster-agent:latest"
           env:
             - name: DD_API_KEY
               valueFrom:
