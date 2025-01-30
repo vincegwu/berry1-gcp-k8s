@@ -56,11 +56,11 @@ jobs:
    #  Note if you want to apply you uncomment the apply block but if you want to destroy uncomment the destroy block
    #=================================================================================================================
    
-    #- name: Terraform Apply
-    #  run: terraform apply -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
+    - name: Terraform Apply
+      run: terraform apply -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
 
-    - name: Terraform Destroy
-      run: terraform destroy -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
+    #- name: Terraform Destroy
+    #  run: terraform destroy -auto-approve -input=false -var="project_id=${{ secrets.GCP_PROJECT_ID }}" -var="region=us-central1"
 
 
     - name: Install gke-gcloud-auth-plugin
@@ -121,9 +121,10 @@ jobs:
 
     - name: Deploy Nginx-Controller
       run: |
-        helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-        kubectl create namespace ingress-nginx
-        helm install ingress-nginx ingress-nginx/ingress-nginx -n ingress-nginx
+          helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+          helm repo update
+          kubectl create namespace ingress-nginx || true
+          helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx -n ingress-nginx
         
     - uses: act10ns/slack@v1
       with:
